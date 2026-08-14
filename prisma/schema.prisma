@@ -1,0 +1,43 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+model Moving {
+  id          String   @id @default(uuid())
+  name        String
+  origin      String
+  destination String
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+  boxes       Box[]
+}
+
+model Box {
+  id           String   @id @default(uuid())
+  boxNumber    Int
+  description  String
+  movingId     String
+  qrIdentifier String   @unique
+  createdAt    DateTime @default(now())
+  updatedAt    DateTime @updatedAt
+  moving       Moving   @relation(fields: [movingId], references: [id], onDelete: Cascade)
+  photo        Photo?
+
+  @@unique([movingId, boxNumber])
+  @@index([movingId])
+}
+
+model Photo {
+  id         String   @id @default(uuid())
+  boxId      String   @unique
+  storageKey String
+  mimeType   String
+  createdAt  DateTime @default(now())
+  updatedAt  DateTime @updatedAt
+  box        Box      @relation(fields: [boxId], references: [id], onDelete: Cascade)
+}

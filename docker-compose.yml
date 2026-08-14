@@ -1,0 +1,16 @@
+services:
+  postgres:
+    image: postgres:16-alpine
+    container_name: moving-app-postgres
+    restart: unless-stopped
+    ports:
+      - '5433:5432'
+    environment:
+      POSTGRES_USER: moving
+      POSTGRES_PASSWORD: moving
+      POSTGRES_DB: moving_app
+    volumes:
+      - moving_pg_data:/var/lib/postgresql/data
+
+volumes:
+  moving_pg_data:
